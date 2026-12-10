@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #141e30, #243b55);
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            width: 350px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            color: #00e6ff;
+            font-size: 32px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #dddddd;
+        }
+
+        #clock {
+            font-size: 38px;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 25px 0;
+        }
+
+        #date {
+            font-size: 18px;
+            color: #00e6ff;
+        }
+
+        .message {
+            margin-top: 25px;
+            font-size: 16px;
+            color: #cccccc;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Welcome!</h1>
+
+        <p>Have a Wonderful Day</p>
+
+        <div id="clock">00:00:00</div>
+
+        <div id="date"></div>
+
+        <div class="message">
+            <p>✨ Make Today Amazing! ✨</p>
+        </div>
+
+    </div>
+
+    <script>
+
+        function updateClock() {
+
+            let now = new Date();
+
+            let time = now.toLocaleTimeString();
+
+            let date = now.toDateString();
+
+            document.getElementById("clock").innerHTML = time;
+
+            document.getElementById("date").innerHTML = date;
+        }
+
+        updateClock();
+
+        setInterval(updateClock, 1000);
+
+    </script>
+
+</body>
+</html>
